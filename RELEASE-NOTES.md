@@ -12,11 +12,11 @@ The SonicDE component that lets apps and the desktop find out about, arrange and
 
 ## 6.31.0 (2026-10-20)
 
-- Behind the scenes: more reliable automated tests and a version number update.
+No SonicDE-specific changes in this release; it brings the package up to date with upstream.
 
 ## 6.30.0 (2026-09-12)
 
-- Behind the scenes: version number update.
+No SonicDE-specific changes in this release; it brings the package up to date with upstream.
 
 ## 6.29.0 (2026-08-07)
 
