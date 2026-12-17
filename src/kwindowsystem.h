@@ -152,13 +152,15 @@ public:
      * \value X11
      *        The X11 window system.
      * \value Wayland
-     *        The Wayland window system.
+     *        The Wayland window system. Only here so applications that name it
+     *        compile; SonicDE never reports it.
      * \sa platform()
      * \since 5.25
      **/
     enum class Platform {
         Unknown,
         X11,
+        Wayland,
     };
     Q_ENUM(Platform)
     /*!
