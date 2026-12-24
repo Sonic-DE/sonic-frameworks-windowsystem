@@ -9,7 +9,7 @@
 
 #include "kkeyserver.h"
 
-#include "kwindowsystem_xcb_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <private/qtx11extras_p.h>
 
@@ -1067,9 +1067,10 @@ inline void checkDisplay()
 {
     // Some non-GUI apps might try to use us.
     if (!QX11Info::display()) {
-        qCCritical(LOG_KKEYSERVER_X11) << "QX11Info::display() returns 0.  I'm probably going to crash now.";
-        qCCritical(LOG_KKEYSERVER_X11) << "If this is a KApplication initialized without GUI stuff, change it to be "
-                                          "initialized with GUI stuff.";
+        sonicCritical() << "QX11Info::display() returns 0.  I'm probably going to crash now.";
+        sonicCritical()
+            << "If this is a KApplication initialized without GUI stuff, change it to be "
+               "initialized with GUI stuff.";
     }
 }
 #else // NDEBUG
@@ -1153,19 +1154,19 @@ bool initializeMods()
     }
 
 #ifdef KKEYSERVER_DEBUG
-    qCDebug(LOG_KKEYSERVER_X11) << "Alt:" << g_alt_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "Meta:" << g_meta_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "Super:" << g_super_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "Hyper:" << g_hyper_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "NumLock:" << g_modXNumLock;
-    qCDebug(LOG_KKEYSERVER_X11) << "ScrollLock:" << g_modXScrollLock;
-    qCDebug(LOG_KKEYSERVER_X11) << "ModeSwitch:" << g_modXModeSwitch;
+    sonicDebug() << "Alt:" << g_alt_mask;
+    sonicDebug() << "Meta:" << g_meta_mask;
+    sonicDebug() << "Super:" << g_super_mask;
+    sonicDebug() << "Hyper:" << g_hyper_mask;
+    sonicDebug() << "NumLock:" << g_modXNumLock;
+    sonicDebug() << "ScrollLock:" << g_modXScrollLock;
+    sonicDebug() << "ModeSwitch:" << g_modXModeSwitch;
 #endif
 
     // Check if hyper overlaps with super or meta or alt
     if (g_hyper_mask & (g_super_mask | g_meta_mask | g_alt_mask)) {
 #ifdef KKEYSERVER_DEBUG
-        qCDebug(LOG_KKEYSERVER_X11) << "Hyper conflicts with super, meta or alt.";
+        sonicDebug() << "Hyper conflicts with super, meta or alt.";
 #endif
         // Remove the conflicting masks
         g_hyper_mask &= ~(g_super_mask | g_meta_mask | g_alt_mask);
@@ -1174,7 +1175,7 @@ bool initializeMods()
     // Check if super overlaps with meta or alt
     if (g_super_mask & (g_meta_mask | g_alt_mask)) {
 #ifdef KKEYSERVER_DEBUG
-        qCDebug(LOG_KKEYSERVER_X11) << "Super conflicts with meta or alt.";
+        sonicDebug() << "Super conflicts with meta or alt.";
 #endif
         // Remove the conflicting masks
         g_super_mask &= ~(g_meta_mask | g_alt_mask);
@@ -1183,7 +1184,7 @@ bool initializeMods()
     // Check if meta overlaps with alt
     if (g_meta_mask | g_alt_mask) {
 #ifdef KKEYSERVER_DEBUG
-        qCDebug(LOG_KKEYSERVER_X11) << "Meta conflicts with alt.";
+        sonicDebug() << "Meta conflicts with alt.";
 #endif
         // Remove the conflicting masks
         g_meta_mask &= ~(g_alt_mask);
@@ -1191,17 +1192,17 @@ bool initializeMods()
 
     if (!g_meta_mask) {
 #ifdef KKEYSERVER_DEBUG
-        qCDebug(LOG_KKEYSERVER_X11) << "Meta is not set or conflicted with alt.";
+        sonicDebug() << "Meta is not set or conflicted with alt.";
 #endif
         if (g_super_mask) {
 #ifdef KKEYSERVER_DEBUG
-            qCDebug(LOG_KKEYSERVER_X11) << "Using super for meta";
+            sonicDebug() << "Using super for meta";
 #endif
             // Use Super
             g_meta_mask = g_super_mask;
         } else if (g_hyper_mask) {
 #ifdef KKEYSERVER_DEBUG
-            qCDebug(LOG_KKEYSERVER_X11) << "Using hyper for meta";
+            sonicDebug() << "Using hyper for meta";
 #endif
             // User Hyper
             g_meta_mask = g_hyper_mask;
@@ -1212,17 +1213,18 @@ bool initializeMods()
     }
 
 #ifdef KKEYSERVER_DEBUG
-    qCDebug(LOG_KKEYSERVER_X11) << "Alt:" << g_alt_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "Meta:" << g_meta_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "Super:" << g_super_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "Hyper:" << g_hyper_mask;
-    qCDebug(LOG_KKEYSERVER_X11) << "NumLock:" << g_modXNumLock;
-    qCDebug(LOG_KKEYSERVER_X11) << "ScrollLock:" << g_modXScrollLock;
-    qCDebug(LOG_KKEYSERVER_X11) << "ModeSwitch:" << g_modXModeSwitch;
+    sonicDebug() << "Alt:" << g_alt_mask;
+    sonicDebug() << "Meta:" << g_meta_mask;
+    sonicDebug() << "Super:" << g_super_mask;
+    sonicDebug() << "Hyper:" << g_hyper_mask;
+    sonicDebug() << "NumLock:" << g_modXNumLock;
+    sonicDebug() << "ScrollLock:" << g_modXScrollLock;
+    sonicDebug() << "ModeSwitch:" << g_modXModeSwitch;
 #endif
 
     if (!g_meta_mask) {
-        qCWarning(LOG_KKEYSERVER_X11) << "Your keyboard setup doesn't provide a key to use for meta. See 'xmodmap -pm' or 'xkbcomp $DISPLAY'";
+        sonicWarning() << "Your keyboard setup doesn't provide a key to use for meta. See 'xmodmap "
+                          "-pm' or 'xkbcomp $DISPLAY'";
     }
 
     g_rgX11ModInfo[2].modX = g_alt_mask;
@@ -1414,7 +1416,8 @@ bool keyQtToSymX(int keyQt, int *keySym)
     *keySym = 0;
     if (symQt != Qt::Key_Shift && symQt != Qt::Key_Control && symQt != Qt::Key_Alt && symQt != Qt::Key_Meta && symQt != Qt::Key_Direction_L
         && symQt != Qt::Key_Direction_R) {
-        // qCDebug(LOG_KKEYSERVER_X11) << "Sym::initQt( " << QString::number(keyQt,16) << " ): failed to convert key.";
+        // sonicDebug() << "Sym::initQt( " << QString::number(keyQt,16) << " ): failed to convert
+        // key.";
     }
     return false;
 }

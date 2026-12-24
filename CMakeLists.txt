@@ -34,7 +34,6 @@ include(ECMGenerateExportHeader)
 include(CMakePackageConfigHelpers)
 include(ECMSetupVersion)
 include(ECMGenerateHeaders)
-include(ECMQtDeclareLoggingCategory)
 include(ECMDeprecationSettings)
 include(ECMPoQmTools)
 include(ECMGeneratePkgConfigFile)
@@ -66,6 +65,7 @@ endif()
 
 find_package(X11 REQUIRED)
 find_package(XCB COMPONENTS REQUIRED XCB KEYSYMS RES ICCCM)
+find_package(SonicLogging ${KF_VERSION} CONFIG REQUIRED)
 
 # Subdirectories
 ecm_install_po_files_as_qm(poqm)

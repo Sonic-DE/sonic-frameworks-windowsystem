@@ -5,10 +5,10 @@
 */
 #include "kwindoweffects_dummy_p.h"
 #include "kwindowshadow_dummy_p.h"
-#include "kwindowsystem_debug.h"
 #include "kwindowsystem_dummy_p.h"
 #include "kwindowsystemplugininterface_p.h"
 #include "pluginwrapper_p.h"
+#include <Sonic/Logging/Log>
 
 #include <QDir>
 #include <QGuiApplication>
@@ -52,7 +52,7 @@ static bool checkPlatform(const QJsonObject &metadata, const QString &platformNa
 static KWindowSystemPluginInterface *loadPlugin()
 {
     if (!qobject_cast<QGuiApplication *>(QCoreApplication::instance())) {
-        qCWarning(LOG_KWINDOWSYSTEM) << "Cannot use KWindowSystem without a QGuiApplication";
+        sonicWarning() << "Cannot use KWindowSystem without a QGuiApplication";
         return nullptr;
     }
 
@@ -74,7 +74,7 @@ static KWindowSystemPluginInterface *loadPlugin()
         if (checkPlatform(metadata, platformName)) {
             KWindowSystemPluginInterface *interface = qobject_cast<KWindowSystemPluginInterface *>(staticPlugin.instance());
             if (interface) {
-                qCDebug(LOG_KWINDOWSYSTEM) << "Loaded a static plugin for platform" << platformName;
+                sonicDebug() << "Loaded a static plugin for platform" << platformName;
                 return interface;
             }
         }
@@ -89,13 +89,13 @@ static KWindowSystemPluginInterface *loadPlugin()
         if (checkPlatform(loader.metaData(), platformName)) {
             KWindowSystemPluginInterface *interface = qobject_cast<KWindowSystemPluginInterface *>(loader.instance());
             if (interface) {
-                qCDebug(LOG_KWINDOWSYSTEM) << "Loaded plugin" << candidate << "for platform" << platformName;
+                sonicDebug() << "Loaded plugin" << candidate << "for platform" << platformName;
                 return interface;
             }
         }
     }
 
-    qCWarning(LOG_KWINDOWSYSTEM) << "Could not find any platform plugin";
+    sonicWarning() << "Could not find any platform plugin";
     return nullptr;
 }
 
