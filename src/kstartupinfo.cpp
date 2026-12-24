@@ -17,7 +17,7 @@
 #endif
 
 #include "kstartupinfo.h"
-#include "kwindowsystem_debug.h"
+#include <Sonic/Logging/Log>
 
 #include <QDateTime>
 
@@ -33,7 +33,6 @@
 #include <unistd.h>
 
 #include <QCoreApplication>
-#include <QDebug>
 #include <QStandardPaths>
 #include <X11/Xlib.h>
 #include <fixx11h.h>
@@ -193,7 +192,7 @@ KStartupInfo::~KStartupInfo()
 void KStartupInfo::Private::got_message(const QString &msg_P)
 {
     // TODO do something with SCREEN= ?
-    // qCDebug(LOG_KWINDOWSYSTEM) << "got:" << msg_P;
+    // sonicDebug() << "got:" << msg_P;
     QString msg = msg_P.trimmed();
     if (msg.startsWith(QLatin1String("new:"))) { // must match length below
         got_startup_info(msg.mid(4), false);
@@ -248,7 +247,7 @@ void KStartupInfo::Private::window_added(WId w_P)
     startup_t ret = check_startup_internal(w_P, &id, &data);
     switch (ret) {
     case Match:
-        // qCDebug(LOG_KWINDOWSYSTEM) << "new window match";
+        // sonicDebug() << "new window match";
         break;
     case NoMatch:
         break; // nothing
@@ -279,7 +278,7 @@ void KStartupInfo::Private::new_startup_info_internal(const KStartupInfoId &id_P
         // already reported, update
         startups[id_P].update(data_P);
         startups[id_P].age = 0; // CHECKME
-        // qCDebug(LOG_KWINDOWSYSTEM) << "updating";
+        // sonicDebug() << "updating";
         if (startups[id_P].silent() == KStartupInfo::Data::Yes && !(flags & AnnounceSilenceChanges)) {
             silent_startups[id_P] = startups[id_P];
             startups.remove(id_P);
@@ -293,7 +292,7 @@ void KStartupInfo::Private::new_startup_info_internal(const KStartupInfoId &id_P
         // already reported, update
         silent_startups[id_P].update(data_P);
         silent_startups[id_P].age = 0; // CHECKME
-        // qCDebug(LOG_KWINDOWSYSTEM) << "updating silenced";
+        // sonicDebug() << "updating silenced";
         if (silent_startups[id_P].silent() != Data::Yes) {
             startups[id_P] = silent_startups[id_P];
             silent_startups.remove(id_P);
@@ -305,7 +304,7 @@ void KStartupInfo::Private::new_startup_info_internal(const KStartupInfoId &id_P
     }
     if (uninited_startups.contains(id_P)) {
         uninited_startups[id_P].update(data_P);
-        // qCDebug(LOG_KWINDOWSYSTEM) << "updating uninited";
+        // sonicDebug() << "updating uninited";
         if (!update_P) { // uninited finally got new:
             startups[id_P] = uninited_startups[id_P];
             uninited_startups.remove(id_P);
@@ -316,14 +315,14 @@ void KStartupInfo::Private::new_startup_info_internal(const KStartupInfoId &id_P
         return;
     }
     if (update_P) { // change: without any new: first
-        // qCDebug(LOG_KWINDOWSYSTEM) << "adding uninited";
+        // sonicDebug() << "adding uninited";
         uninited_startups.insert(id_P, data_P);
     } else if (data_P.silent() != Data::Yes || flags & AnnounceSilenceChanges) {
-        // qCDebug(LOG_KWINDOWSYSTEM) << "adding";
+        // sonicDebug() << "adding";
         startups.insert(id_P, data_P);
         Q_EMIT q->gotNewStartup(id_P, data_P);
     } else { // new silenced, and silent shouldn't be announced
-        // qCDebug(LOG_KWINDOWSYSTEM) << "adding silent";
+        // sonicDebug() << "adding silent";
         silent_startups.insert(id_P, data_P);
     }
     cleanup->start(1000); // 1 sec
@@ -348,7 +347,7 @@ void KStartupInfo::Private::removeAllStartupInfoInternal(const KStartupInfoId &i
 {
     auto it = startups.find(id_P);
     if (it != startups.end()) {
-        // qCDebug(LOG_KWINDOWSYSTEM) << "removing";
+        // sonicDebug() << "removing";
         Q_EMIT q->gotRemoveStartup(it.key(), it.value());
         startups.erase(it);
         return;
@@ -388,7 +387,7 @@ void KStartupInfo::Private::remove_startup_pids(const KStartupInfoData &data_P)
 void KStartupInfo::Private::remove_startup_pids(const KStartupInfoId &id_P, const KStartupInfoData &data_P)
 {
     if (data_P.pids().isEmpty()) {
-        qFatal("data_P.pids().isEmpty()");
+        sonicFatal() << "data_P.pids().isEmpty()";
     }
     Data *data = nullptr;
     if (startups.contains(id_P)) {
@@ -425,7 +424,7 @@ bool KStartupInfo::sendStartupXcb(xcb_connection_t *conn, int screen, const KSta
     QString msg = QStringLiteral("new: %1 %2").arg(id_P.d->to_text(), data_P.d->to_text());
     msg = Private::check_required_startup_fields(msg, data_P, screen);
 #ifdef KSTARTUPINFO_ALL_DEBUG
-    qCDebug(LOG_KWINDOWSYSTEM) << "sending " << msg;
+    sonicDebug() << "sending " << msg;
 #endif
     return KXMessages::broadcastMessageX(conn, NET_STARTUP_MSG, msg, screen);
 }
@@ -462,7 +461,7 @@ bool KStartupInfo::sendChangeXcb(xcb_connection_t *conn, int screen, const KStar
     }
     QString msg = QStringLiteral("change: %1 %2").arg(id_P.d->to_text(), data_P.d->to_text());
 #ifdef KSTARTUPINFO_ALL_DEBUG
-    qCDebug(LOG_KWINDOWSYSTEM) << "sending " << msg;
+    sonicDebug() << "sending " << msg;
 #endif
     return KXMessages::broadcastMessageX(conn, NET_STARTUP_MSG, msg, screen);
 }
@@ -482,7 +481,7 @@ bool KStartupInfo::sendFinishXcb(xcb_connection_t *conn, int screen, const KStar
     }
     QString msg = QStringLiteral("remove: %1").arg(id_P.d->to_text());
 #ifdef KSTARTUPINFO_ALL_DEBUG
-    qCDebug(LOG_KWINDOWSYSTEM) << "sending " << msg;
+    sonicDebug() << "sending " << msg;
 #endif
     return KXMessages::broadcastMessageX(conn, NET_STARTUP_MSG, msg, screen);
 }
@@ -500,7 +499,7 @@ bool KStartupInfo::sendFinishXcb(xcb_connection_t *conn, int screen, const KStar
     //        return false;
     QString msg = QStringLiteral("remove: %1 %2").arg(id_P.d->to_text(), data_P.d->to_text());
 #ifdef KSTARTUPINFO_ALL_DEBUG
-    qCDebug(LOG_KWINDOWSYSTEM) << "sending " << msg;
+    sonicDebug() << "sending " << msg;
 #endif
     return KXMessages::broadcastMessageX(conn, NET_STARTUP_MSG, msg, screen);
 }
@@ -608,11 +607,11 @@ KStartupInfo::startup_t KStartupInfo::Private::check_startup_internal(WId w_P, K
     //  - No - Is this a NET_WM compliant app ?
     //           - Yes - test for pid match
     //           - No - test for WM_CLASS match
-    qCDebug(LOG_KWINDOWSYSTEM) << "check_startup";
+    sonicDebug() << "check_startup";
     QByteArray id = windowStartupId(w_P);
     if (!id.isNull()) {
         if (id.isEmpty() || id == "0") { // means ignore this window
-            qCDebug(LOG_KWINDOWSYSTEM) << "ignore";
+            sonicDebug() << "ignore";
             return NoMatch;
         }
         return find_id(id, id_O, data_O) ? Match : NoMatch;
@@ -646,13 +645,13 @@ KStartupInfo::startup_t KStartupInfo::Private::check_startup_internal(WId w_P, K
     if (transient_for != QX11Info::appRootWindow() && transient_for != XCB_WINDOW_NONE) {
         return NoMatch;
     }
-    qCDebug(LOG_KWINDOWSYSTEM) << "check_startup:cantdetect";
+    sonicDebug() << "check_startup:cantdetect";
     return CantDetect;
 }
 
 bool KStartupInfo::Private::find_id(const QByteArray &id_P, KStartupInfoId *id_O, KStartupInfoData *data_O)
 {
-    // qCDebug(LOG_KWINDOWSYSTEM) << "find_id:" << id_P;
+    // sonicDebug() << "find_id:" << id_P;
     KStartupInfoId id;
     id.initId(id_P);
     if (startups.contains(id)) {
@@ -662,7 +661,7 @@ bool KStartupInfo::Private::find_id(const QByteArray &id_P, KStartupInfoId *id_O
         if (data_O != nullptr) {
             *data_O = startups[id];
         }
-        // qCDebug(LOG_KWINDOWSYSTEM) << "check_startup_id:match";
+        // sonicDebug() << "check_startup_id:match";
         return true;
     }
     return false;
@@ -670,7 +669,7 @@ bool KStartupInfo::Private::find_id(const QByteArray &id_P, KStartupInfoId *id_O
 
 bool KStartupInfo::Private::find_pid(pid_t pid_P, const QByteArray &hostname_P, KStartupInfoId *id_O, KStartupInfoData *data_O)
 {
-    // qCDebug(LOG_KWINDOWSYSTEM) << "find_pid:" << pid_P;
+    // sonicDebug() << "find_pid:" << pid_P;
     for (QMap<KStartupInfoId, KStartupInfo::Data>::Iterator it = startups.begin(); it != startups.end(); ++it) {
         if ((*it).is_pid(pid_P) && (*it).hostname() == hostname_P) {
             // Found it !
@@ -682,7 +681,7 @@ bool KStartupInfo::Private::find_pid(pid_t pid_P, const QByteArray &hostname_P, 
             }
             // non-compliant, remove on first match
             removeStartupInfoInternal(it);
-            // qCDebug(LOG_KWINDOWSYSTEM) << "check_startup_pid:match";
+            // sonicDebug() << "check_startup_pid:match";
             return true;
         }
     }
@@ -693,7 +692,7 @@ bool KStartupInfo::Private::find_wclass(const QByteArray &_res_name, const QByte
 {
     QByteArray res_name = _res_name.toLower();
     QByteArray res_class = _res_class.toLower();
-    // qCDebug(LOG_KWINDOWSYSTEM) << "find_wclass:" << res_name << ":" << res_class;
+    // sonicDebug() << "find_wclass:" << res_name << ":" << res_class;
     for (QMap<KStartupInfoId, Data>::Iterator it = startups.begin(); it != startups.end(); ++it) {
         const QByteArray wmclass = (*it).findWMClass();
         if (wmclass.toLower() == res_name || wmclass.toLower() == res_class) {
@@ -706,7 +705,7 @@ bool KStartupInfo::Private::find_wclass(const QByteArray &_res_name, const QByte
             }
             // non-compliant, remove on first match
             removeStartupInfoInternal(it);
-            // qCDebug(LOG_KWINDOWSYSTEM) << "check_startup_wclass:match";
+            // sonicDebug() << "check_startup_wclass:match";
             return true;
         }
     }
@@ -816,7 +815,8 @@ QByteArray KStartupInfo::createNewStartupIdForTimestamp(quint32 timestamp)
         hostname[sizeof(hostname) - 1] = '\0';
     }
     QByteArray id = QStringLiteral("%1;%2;%3;%4_TIME%5").arg(hostname).arg(tm.tv_sec).arg(tm.tv_usec).arg(getpid()).arg(timestamp).toUtf8();
-    // qCDebug(LOG_KWINDOWSYSTEM) << "creating: " << id << ":" << (qApp ? qAppName() : QString("unnamed app") /* e.g. kdeinit */);
+    // sonicDebug() << "creating: " << id << ":" << (qApp ? qAppName() : QString("unnamed app") /*
+    // e.g. kdeinit */);
     return id;
 }
 
@@ -846,7 +846,7 @@ void KStartupInfoId::initId(const QByteArray &id_P)
     if (!id_P.isEmpty()) {
         d->id = id_P;
 #ifdef KSTARTUPINFO_ALL_DEBUG
-        qCDebug(LOG_KWINDOWSYSTEM) << "using: " << d->id;
+        sonicDebug() << "using: " << d->id;
 #endif
         return;
     }
@@ -855,7 +855,7 @@ void KStartupInfoId::initId(const QByteArray &id_P)
         // already has id
         d->id = startup_env;
 #ifdef KSTARTUPINFO_ALL_DEBUG
-        qCDebug(LOG_KWINDOWSYSTEM) << "reusing: " << d->id;
+        sonicDebug() << "reusing: " << d->id;
 #endif
         return;
     }

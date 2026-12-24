@@ -16,6 +16,7 @@ target_link_libraries(KF6WindowSystemX11Plugin
         ${X11_LIBRARIES}
         ${X11_Xfixes_LIB}
         Qt6::GuiPrivate
+        Sonic::Logging
 )
 
 ecm_generate_headers(KWindowSystemX11_HEADERS

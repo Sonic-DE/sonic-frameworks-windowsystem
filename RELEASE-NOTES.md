@@ -5,7 +5,7 @@ The SonicDE component that lets apps and the desktop find out about, arrange and
 ## Unreleased
 
 - Applications that also support Wayland, such as Tremotesf, can be built for SonicDE again. They're never told they're running on Wayland.
-- Programs that run without a visible display, such as background tools, now get safe answers instead of crashing when they ask about windows.
+- Behind the scenes: the component now logs through SonicDE's own logging.
 
 ## 6.31.0.1 (2026-10-23)
 

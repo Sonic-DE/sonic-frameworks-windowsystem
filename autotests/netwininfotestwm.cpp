@@ -14,6 +14,10 @@
 // system
 #include <unistd.h>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.windowsystem.tests.netwininfowm")
+
 Q_DECLARE_METATYPE(NET::State)
 Q_DECLARE_METATYPE(NET::States)
 Q_DECLARE_METATYPE(NET::Actions)
@@ -199,7 +203,7 @@ bool NetWinInfoTestWM::hasAtomFlag(const xcb_atom_t *atoms, int atomsLength, con
 {
     KXUtils::Atom atom(connection(), actionName);
     if (atom == XCB_ATOM_NONE) {
-        qDebug() << "get atom failed";
+        sonicDebug() << "get atom failed";
         return false;
     }
     for (int i = 0; i < atomsLength; ++i) {

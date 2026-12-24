@@ -9,6 +9,10 @@
 #include "kwindowshadow_p_x11.h"
 #include "kwindowsystem_p_x11.h"
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.windowsystem.x11")
+
 X11Plugin::X11Plugin(QObject *parent)
     : KWindowSystemPluginInterface(parent)
 {

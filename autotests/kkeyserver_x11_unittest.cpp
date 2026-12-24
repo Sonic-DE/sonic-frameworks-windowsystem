@@ -11,6 +11,10 @@
 #include <X11/keysym.h>
 #include <xcb/xcb_keysyms.h>
 
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.windowsystem.tests.keyserver")
+
 class KKeyServerTest : public QObject
 {
     Q_OBJECT
@@ -158,8 +162,11 @@ private Q_SLOTS:
         const bool ok = KKeyServer::xcbKeyPressEventToQt(&event, &decodedKeyQt);
         QVERIFY(ok);
         if (decodedKeyQt != keyQt) {
-            qDebug() << "given modX=" << modX << "keySymX=0x" << QString::number(keySymX, 16) << "I expected keyQt=0x" << QString::number(keyQt, 16)
-                     << QKeySequence(keyQt).toString() << "got" << QString::number(decodedKeyQt, 16) << QKeySequence(decodedKeyQt).toString();
+            sonicDebug() << "given modX=" << modX << "keySymX=0x" << QString::number(keySymX, 16)
+                         << "I expected keyQt=0x" << QString::number(keyQt, 16)
+                         << QKeySequence(keyQt).toString() << "got"
+                         << QString::number(decodedKeyQt, 16)
+                         << QKeySequence(decodedKeyQt).toString();
         }
         QCOMPARE(decodedKeyQt, keyQt);
     }

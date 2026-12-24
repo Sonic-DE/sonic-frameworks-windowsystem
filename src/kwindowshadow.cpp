@@ -7,10 +7,11 @@
 #include "kwindowshadow.h"
 #include "kwindowshadow_dummy_p.h"
 #include "kwindowshadow_p.h"
-#include "kwindowsystem_debug.h"
 #include "pluginwrapper_p.h"
 
 #include <array>
+
+#include <Sonic/Logging/Log>
 
 KWindowShadowTile::KWindowShadowTile()
     : d(KWindowSystemPluginWrapper::self().createWindowShadowTile())
@@ -32,9 +33,8 @@ QImage KWindowShadowTile::image() const
 void KWindowShadowTile::setImage(const QImage &image)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot change the image on a tile that already has native "
-                  "platform resources allocated.");
+        sonicWarning() << "Cannot change the image on a tile that already has native "
+                          "platform resources allocated.";
         return;
     }
     d->image = image;
@@ -73,10 +73,10 @@ KWindowShadowTile::Ptr KWindowShadow::leftTile() const
 void KWindowShadow::setLeftTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a left tile to a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and then "
-                  "setLeftTile() and create()");
+        sonicWarning()
+            << "Cannot attach a left tile to a shadow that already has "
+               "native platform resources allocated. To do so, destroy() the shadow and then "
+               "setLeftTile() and create()";
         return;
     }
     d->leftTile = tile;
@@ -90,10 +90,10 @@ KWindowShadowTile::Ptr KWindowShadow::topLeftTile() const
 void KWindowShadow::setTopLeftTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a top-left tile to a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and then "
-                  "setTopLeftTile() and create()");
+        sonicWarning()
+            << "Cannot attach a top-left tile to a shadow that already has "
+               "native platform resources allocated. To do so, destroy() the shadow and then "
+               "setTopLeftTile() and create()";
         return;
     }
     d->topLeftTile = tile;
@@ -107,10 +107,10 @@ KWindowShadowTile::Ptr KWindowShadow::topTile() const
 void KWindowShadow::setTopTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a top tile to a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and then "
-                  "setTopTile() and create()");
+        sonicWarning()
+            << "Cannot attach a top tile to a shadow that already has "
+               "native platform resources allocated. To do so, destroy() the shadow and then "
+               "setTopTile() and create()";
         return;
     }
     d->topTile = tile;
@@ -124,10 +124,10 @@ KWindowShadowTile::Ptr KWindowShadow::topRightTile() const
 void KWindowShadow::setTopRightTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a top-right tile to a shadow that already "
-                  "has native platform resources allocated. To do so, destroy() the shadow and "
-                  "then setTopRightTile() and create()");
+        sonicWarning()
+            << "Cannot attach a top-right tile to a shadow that already "
+               "has native platform resources allocated. To do so, destroy() the shadow and "
+               "then setTopRightTile() and create()";
         return;
     }
     d->topRightTile = tile;
@@ -141,10 +141,10 @@ KWindowShadowTile::Ptr KWindowShadow::rightTile() const
 void KWindowShadow::setRightTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a right tile to a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and then "
-                  "setRightTile() and create()");
+        sonicWarning()
+            << "Cannot attach a right tile to a shadow that already has "
+               "native platform resources allocated. To do so, destroy() the shadow and then "
+               "setRightTile() and create()";
         return;
     }
     d->rightTile = tile;
@@ -158,10 +158,10 @@ KWindowShadowTile::Ptr KWindowShadow::bottomRightTile() const
 void KWindowShadow::setBottomRightTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a bottom-right tile to a shadow that already "
-                  "has native platform resources allocated. To do so, destroy() the shadow and "
-                  "then setBottomRightTile() and create()");
+        sonicWarning()
+            << "Cannot attach a bottom-right tile to a shadow that already "
+               "has native platform resources allocated. To do so, destroy() the shadow and "
+               "then setBottomRightTile() and create()";
         return;
     }
     d->bottomRightTile = tile;
@@ -175,10 +175,10 @@ KWindowShadowTile::Ptr KWindowShadow::bottomTile() const
 void KWindowShadow::setBottomTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a bottom tile to a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and then "
-                  "setBottomTile() and create()");
+        sonicWarning()
+            << "Cannot attach a bottom tile to a shadow that already has "
+               "native platform resources allocated. To do so, destroy() the shadow and then "
+               "setBottomTile() and create()";
         return;
     }
     d->bottomTile = tile;
@@ -192,10 +192,10 @@ KWindowShadowTile::Ptr KWindowShadow::bottomLeftTile() const
 void KWindowShadow::setBottomLeftTile(KWindowShadowTile::Ptr tile)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot attach a bottom-left tile to a shadow that already "
-                  "has native platform resources allocated. To do so, destroy() the shadow and "
-                  "then setBottomLeftTile() and create()");
+        sonicWarning()
+            << "Cannot attach a bottom-left tile to a shadow that already "
+               "has native platform resources allocated. To do so, destroy() the shadow and "
+               "then setBottomLeftTile() and create()";
         return;
     }
     d->bottomLeftTile = tile;
@@ -209,10 +209,9 @@ QMargins KWindowShadow::padding() const
 void KWindowShadow::setPadding(const QMargins &padding)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot set the padding on a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and "
-                  "then setPadding() and create()");
+        sonicWarning() << "Cannot set the padding on a shadow that already has "
+                          "native platform resources allocated. To do so, destroy() the shadow and "
+                          "then setPadding() and create()";
         return;
     }
     d->padding = padding;
@@ -226,10 +225,10 @@ QWindow *KWindowShadow::window() const
 void KWindowShadow::setWindow(QWindow *window)
 {
     if (d->isCreated) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot set the target window on a shadow that already has "
-                  "native platform resources allocated. To do so, destroy() the shadow and then "
-                  "setWindow() and create()");
+        sonicWarning()
+            << "Cannot set the target window on a shadow that already has "
+               "native platform resources allocated. To do so, destroy() the shadow and then "
+               "setWindow() and create()";
         return;
     }
     d->window = window;
@@ -246,9 +245,8 @@ bool KWindowShadow::create()
         return true;
     }
     if (!d->window) {
-        qCWarning(LOG_KWINDOWSYSTEM,
-                  "Cannot allocate the native platform resources for the shadow "
-                  "because the target window is not specified.");
+        sonicWarning() << "Cannot allocate the native platform resources for the shadow "
+                          "because the target window is not specified.";
         return false;
     }
     if (!d->prepareTiles()) {

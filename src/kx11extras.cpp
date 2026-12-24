@@ -17,9 +17,9 @@
 
 #include "cptr_p.h"
 #include "kwindowsystem.h"
-#include "kwindowsystem_debug.h"
 #include "kxcbevent_p.h"
 #include "netwm.h"
+#include <Sonic/Logging/Log>
 
 #include <QAbstractNativeEventFilter>
 #include <QGuiApplication>
@@ -39,7 +39,7 @@
 // connection/display to NETWM or Xlib, regardless of the platform cache.
 #define CHECK_X11(result)                                                                          \
     if (!QX11Info::connection() || !QX11Info::display()) {                                         \
-        qCWarning(LOG_KWINDOWSYSTEM) << Q_FUNC_INFO << "requires an X11 connection";               \
+        sonicWarning() << Q_FUNC_INFO << "requires an X11 connection";                             \
         return result;                                                                             \
     }
 

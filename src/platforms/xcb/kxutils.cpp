@@ -9,11 +9,12 @@
 #include "cptr_p.h"
 #include "kxutils_p.h"
 #include <QBitmap>
-#include <QDebug>
 
 #include <private/qtx11extras_p.h>
 
 #include <xcb/xcb.h>
+
+#include <Sonic/Logging/Log>
 
 namespace KXUtils
 {
@@ -86,12 +87,12 @@ QPixmap createPixmapFromHandle(WId pixmap, WId pixmap_mask)
 QPixmap createPixmapFromHandle(xcb_connection_t *c, WId pixmap, WId pixmap_mask)
 {
 #if Q_BYTE_ORDER == Q_BIG_ENDIAN
-    qDebug() << "Byte order not supported";
+    sonicDebug() << "Byte order not supported";
     return QPixmap();
 #endif
     const xcb_setup_t *setup = xcb_get_setup(c);
     if (setup->image_byte_order != XCB_IMAGE_ORDER_LSB_FIRST) {
-        qDebug() << "Byte order not supported";
+        sonicDebug() << "Byte order not supported";
         return QPixmap();
     }
 

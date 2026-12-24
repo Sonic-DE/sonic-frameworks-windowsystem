@@ -21,14 +21,6 @@ target_sources(KF6WindowSystem PRIVATE
     pluginwrapper.cpp
     kwindowsystemplugininterface.cpp
     )
-ecm_qt_declare_logging_category(KF6WindowSystem
-    HEADER kwindowsystem_debug.h
-    IDENTIFIER LOG_KWINDOWSYSTEM
-    CATEGORY_NAME kf.windowsystem
-    OLD_CATEGORY_NAMES org.kde.kwindowsystem
-    DESCRIPTION "KWindowSystem"
-    EXPORT KWINDOWSYSTEM
-)
 
 target_include_directories(KF6WindowSystem
         PRIVATE
@@ -45,12 +37,7 @@ target_link_libraries(KF6WindowSystem
             X11::Xfixes
             XCB::KEYSYMS
             Qt6::GuiPrivate # qtx11extras_p.h
-)
-
-ecm_qt_declare_logging_category(KF6WindowSystem
-        HEADER kwindowsystem_xcb_debug.h
-        IDENTIFIER LOG_KKEYSERVER_X11
-        CATEGORY_NAME kf.windowsystem.keyserver.x11
+            Sonic::Logging
 )
 
 target_sources(KF6WindowSystem PRIVATE
@@ -167,9 +154,3 @@ add_subdirectory(platforms)
 if(KWINDOWSYSTEM_QML)
     add_subdirectory(qml)
 endif()
-
-ecm_qt_install_logging_categories(
-    EXPORT KWINDOWSYSTEM
-    FILE kwindowsystem.categories
-    DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
-)

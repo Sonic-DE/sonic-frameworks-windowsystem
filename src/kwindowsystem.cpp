@@ -4,7 +4,6 @@
     SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 */
 #include "kwindowsystem.h"
-#include "kwindowsystem_debug.h"
 #include "kwindowsystem_dummy_p.h"
 #include "pluginwrapper_p.h"
 
@@ -17,6 +16,10 @@
 #include <QTimer>
 #include <QWindow>
 #include <private/qtx11extras_p.h>
+
+#include <Sonic/Logging/Log>
+
+SONIC_LOGGING_COMPONENT("org.sonicde.frameworks.windowsystem")
 
 // QPoint and QSize all have handy / operators which are useful for scaling, positions and sizes for high DPI support
 // QRect does not, so we create one for internal purposes within this class
@@ -98,7 +101,7 @@ void KWindowSystem::setMainWindow(QWindow *subWindow, const QString &mainWindowI
     if (ok) {
         setMainWindow(subWindow, wid);
     } else {
-        qCWarning(LOG_KWINDOWSYSTEM) << "Failed to convert" << mainWindowId << "to WId";
+        sonicWarning() << "Failed to convert" << mainWindowId << "to WId";
     }
 }
 

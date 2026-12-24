@@ -12,8 +12,10 @@
 
 #include <QAbstractNativeEventFilter>
 #include <QCoreApplication>
-#include <QDebug>
 #include <QWindow> // WId
+
+// Before Xlib, which defines Status
+#include <Sonic/Logging/Log>
 
 #include <X11/Xlib.h>
 
@@ -197,7 +199,7 @@ static xcb_screen_t *defaultScreen(xcb_connection_t *c, int screen)
 void KXMessages::broadcastMessage(const char *msg_type_P, const QString &message_P, int screen_P)
 {
     if (!d->valid) {
-        qWarning() << "KXMessages used on non-X11 platform! This is an application bug.";
+        sonicWarning() << "KXMessages used on non-X11 platform! This is an application bug.";
         return;
     }
     const QByteArray msg(msg_type_P);

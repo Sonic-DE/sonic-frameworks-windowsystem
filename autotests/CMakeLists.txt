@@ -23,7 +23,7 @@ set_tests_properties(kwindowsystem-kx11extras-minimal PROPERTIES
 macro(KWINDOWSYSTEM_UNIT_TESTS)
    foreach(_testname ${ARGN})
       set(libs KF6::WindowSystem Qt6::Test Qt6::Widgets Qt6::GuiPrivate)
-      list(APPEND libs XCB::XCB XCB::KEYSYMS XCB::ICCCM)
+      list(APPEND libs XCB::XCB XCB::KEYSYMS XCB::ICCCM Sonic::Logging)
       ecm_add_test(${_testname}.cpp LINK_LIBRARIES ${libs} GUI)
    endforeach(_testname)
 endmacro(KWINDOWSYSTEM_UNIT_TESTS)

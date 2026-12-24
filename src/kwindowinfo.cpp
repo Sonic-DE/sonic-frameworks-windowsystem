@@ -6,12 +6,11 @@
 
 #include "kwindowinfo.h"
 #include "kwindowsystem.h"
-#include "kwindowsystem_debug.h"
 #include "kx11extras.h"
 #include "netwm.h"
+#include <Sonic/Logging/Log>
 
 #include "private/qtx11extras_p.h"
-#include <QDebug>
 #include <QRect>
 
 #include "kxerrorhandler_p.h"
@@ -149,7 +148,7 @@ NET::States KWindowInfo::state() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMState)) {
-        qWarning() << "Pass NET::WMState to KWindowInfo";
+        sonicWarning() << "Pass NET::WMState to KWindowInfo";
     }
 #endif
     return d->m_info->state();
@@ -193,7 +192,7 @@ NET::MappingState KWindowInfo::mappingState() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::XAWMState)) {
-        qWarning() << "Pass NET::XAWMState to KWindowInfo";
+        sonicWarning() << "Pass NET::XAWMState to KWindowInfo";
     }
 #endif
     return d->m_info->mappingState();
@@ -203,7 +202,7 @@ NETExtendedStrut KWindowInfo::extendedStrut() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2ExtendedStrut)) {
-        qWarning() << "Pass NET::WM2ExtendedStrut to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2ExtendedStrut to KWindowInfo";
     }
 #endif
     NETExtendedStrut ext = d->m_info->extendedStrut();
@@ -239,7 +238,7 @@ NET::WindowType KWindowInfo::windowType(NET::WindowTypes supported_types) const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMWindowType)) {
-        qWarning() << "Pass NET::WMWindowType to KWindowInfo";
+        sonicWarning() << "Pass NET::WMWindowType to KWindowInfo";
     }
 #endif
     if (!d->m_info->hasWindowType()) { // fallback, per spec recommendation
@@ -260,7 +259,7 @@ QString KWindowInfo::visibleName() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMVisibleName)) {
-        qWarning() << "Pass NET::WMVisibleName to KWindowInfo";
+        sonicWarning() << "Pass NET::WMVisibleName to KWindowInfo";
     }
 #endif
     return d->m_info->visibleName() && d->m_info->visibleName()[0] != '\0' ? QString::fromUtf8(d->m_info->visibleName()) : name();
@@ -280,7 +279,7 @@ QString KWindowInfo::name() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMName)) {
-        qWarning() << "Pass NET::WMName to KWindowInfo";
+        sonicWarning() << "Pass NET::WMName to KWindowInfo";
     }
 #endif
     return d->m_name;
@@ -290,7 +289,7 @@ QString KWindowInfo::visibleIconName() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMVisibleIconName)) {
-        qWarning() << "Pass NET::WMVisibleIconName to KWindowInfo";
+        sonicWarning() << "Pass NET::WMVisibleIconName to KWindowInfo";
     }
 #endif
     if (d->m_info->visibleIconName() && d->m_info->visibleIconName()[0] != '\0') {
@@ -319,7 +318,7 @@ QString KWindowInfo::iconName() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMIconName)) {
-        qWarning() << "Pass NET::WMIconName to KWindowInfo";
+        sonicWarning() << "Pass NET::WMIconName to KWindowInfo";
     }
 #endif
     if (d->m_info->iconName() && d->m_info->iconName()[0] != '\0') {
@@ -340,7 +339,7 @@ bool KWindowInfo::isOnDesktop(int desktop) const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMDesktop)) {
-        qWarning() << "Pass NET::WMDesktop to KWindowInfo";
+        sonicWarning() << "Pass NET::WMDesktop to KWindowInfo";
     }
 #endif
     if (KX11Extras::mapViewport()) {
@@ -356,7 +355,7 @@ bool KWindowInfo::onAllDesktops() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMDesktop)) {
-        qWarning() << "Pass NET::WMDesktop to KWindowInfo";
+        sonicWarning() << "Pass NET::WMDesktop to KWindowInfo";
     }
 #endif
     if (KX11Extras::mapViewport()) {
@@ -373,7 +372,7 @@ int KWindowInfo::desktop() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMDesktop)) {
-        qWarning() << "Pass NET::WMDesktop to KWindowInfo";
+        sonicWarning() << "Pass NET::WMDesktop to KWindowInfo";
     }
 #endif
     if (KX11Extras::mapViewport()) {
@@ -389,7 +388,7 @@ QStringList KWindowInfo::activities() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2Activities)) {
-        qWarning() << "Pass NET::WM2Activities to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2Activities to KWindowInfo";
     }
 #endif
 
@@ -402,7 +401,7 @@ QRect KWindowInfo::geometry() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMGeometry)) {
-        qWarning() << "Pass NET::WMGeometry to KWindowInfo";
+        sonicWarning() << "Pass NET::WMGeometry to KWindowInfo";
     }
 #endif
     return d->m_geometry;
@@ -412,7 +411,7 @@ QRect KWindowInfo::frameGeometry() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMFrameExtents)) {
-        qWarning() << "Pass NET::WMFrameExtents to KWindowInfo";
+        sonicWarning() << "Pass NET::WMFrameExtents to KWindowInfo";
     }
 #endif
     return d->m_frame_geometry;
@@ -422,7 +421,7 @@ WId KWindowInfo::transientFor() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2TransientFor)) {
-        qWarning() << "Pass NET::WM2TransientFor to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2TransientFor to KWindowInfo";
     }
 #endif
     return d->m_info->transientFor();
@@ -432,7 +431,7 @@ WId KWindowInfo::groupLeader() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2GroupLeader)) {
-        qWarning() << "Pass NET::WM2GroupLeader to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2GroupLeader to KWindowInfo";
     }
 #endif
     return d->m_info->groupLeader();
@@ -442,7 +441,7 @@ QByteArray KWindowInfo::windowClassClass() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2WindowClass)) {
-        qWarning() << "Pass NET::WM2WindowClass to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2WindowClass to KWindowInfo";
     }
 #endif
     return d->m_info->windowClassClass();
@@ -452,7 +451,7 @@ QByteArray KWindowInfo::windowClassName() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2WindowClass)) {
-        qWarning() << "Pass NET::WM2WindowClass to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2WindowClass to KWindowInfo";
     }
 #endif
     return d->m_info->windowClassName();
@@ -462,7 +461,7 @@ QByteArray KWindowInfo::windowRole() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2WindowRole)) {
-        qWarning() << "Pass NET::WM2WindowRole to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2WindowRole to KWindowInfo";
     }
 #endif
     return d->m_info->windowRole();
@@ -472,7 +471,7 @@ QByteArray KWindowInfo::clientMachine() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2ClientMachine)) {
-        qWarning() << "Pass NET::WM2ClientMachine to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2ClientMachine to KWindowInfo";
     }
 #endif
     return d->m_info->clientMachine();
@@ -496,7 +495,7 @@ bool KWindowInfo::actionSupported(NET::Action action) const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2AllowedActions)) {
-        qWarning() << "Pass NET::WM2AllowedActions to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2AllowedActions to KWindowInfo";
     }
 #endif
     if (allowedActionsSupported()) {
@@ -510,7 +509,7 @@ QByteArray KWindowInfo::desktopFileName() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2DesktopFileName)) {
-        qWarning() << "Pass NET::WM2DesktopFileName to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2DesktopFileName to KWindowInfo";
     }
 #endif
     return QByteArray(d->m_info->desktopFileName());
@@ -520,7 +519,7 @@ QByteArray KWindowInfo::gtkApplicationId() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2DesktopFileName)) {
-        qWarning() << "Pass NET::WM2DesktopFileName to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2DesktopFileName to KWindowInfo";
     }
 #endif
     return QByteArray(d->m_info->gtkApplicationId());
@@ -530,7 +529,7 @@ QByteArray KWindowInfo::applicationMenuServiceName() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2AppMenuServiceName)) {
-        qWarning() << "Pass NET::WM2AppMenuServiceName to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2AppMenuServiceName to KWindowInfo";
     }
 #endif
     return QByteArray(d->m_info->appMenuServiceName());
@@ -540,7 +539,7 @@ QByteArray KWindowInfo::applicationMenuObjectPath() const
 {
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties2() & NET::WM2AppMenuObjectPath)) {
-        qWarning() << "Pass NET::WM2AppMenuObjectPath to KWindowInfo";
+        sonicWarning() << "Pass NET::WM2AppMenuObjectPath to KWindowInfo";
     }
 #endif
     return QByteArray(d->m_info->appMenuObjectPath());
@@ -557,7 +556,7 @@ int KWindowInfo::pid() const
 
 #if !defined(KDE_NO_WARNING_OUTPUT)
     if (!(d->m_info->passedProperties() & NET::WMPid)) {
-        qWarning() << "Pass NET::WMPid to KWindowInfo";
+        sonicWarning() << "Pass NET::WMPid to KWindowInfo";
     }
 #endif
 
