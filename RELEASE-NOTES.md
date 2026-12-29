@@ -2,7 +2,7 @@
 
 The SonicDE component that lets apps and the desktop find out about, arrange and interact with the windows on your screen.
 
-## Unreleased
+## 6.33.0 (2026-12-29)
 
 - Applications that also support Wayland, such as Tremotesf, can be built for SonicDE again. They're never told they're running on Wayland.
 - Behind the scenes: the component now logs through SonicDE's own logging.
